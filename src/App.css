@@ -98,6 +98,36 @@
   color: #8b9098;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ghost {
+  border: 1px solid #d6dbe3;
+  background: #f7f8fa;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.primary {
+  border: none;
+  background: #1f3aa7;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cfd6df;
+}
+
 .icon-button {
   border: none;
   background: #ffe3e3;

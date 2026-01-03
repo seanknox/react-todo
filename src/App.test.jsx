@@ -71,3 +71,19 @@ test('filters active and completed todos', async () => {
   expect(screen.getByText('Done task')).toBeInTheDocument()
   expect(screen.queryByText('Active task')).not.toBeInTheDocument()
 })
+
+test('edits a todo item', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Initial')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+
+  await user.click(screen.getByRole('button', { name: /edit initial/i }))
+  const editor = screen.getByRole('textbox', { name: /edit task/i })
+  await user.clear(editor)
+  await user.type(editor, 'Updated')
+  await user.click(screen.getByRole('button', { name: /save/i }))
+
+  expect(screen.getByText('Updated')).toBeInTheDocument()
+})

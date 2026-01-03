@@ -8,6 +8,79 @@ const createId = () =>
     ? crypto.randomUUID()
     : String(Date.now())
 
+function TodoItem({ todo, onToggle, onDelete, onUpdate }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [draft, setDraft] = useState(todo.text)
+
+  const startEdit = () => {
+    setDraft(todo.text)
+    setIsEditing(true)
+  }
+
+  const handleSave = () => {
+    onUpdate(todo.id, draft)
+    setIsEditing(false)
+  }
+
+  const handleCancel = () => {
+    setDraft(todo.text)
+    setIsEditing(false)
+  }
+
+  if (isEditing) {
+    return (
+      <li className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+        <input
+          aria-label="Edit task"
+          className="edit-input"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <div className="actions">
+          <button type="button" className="primary" onClick={handleSave}>
+            Save
+          </button>
+          <button type="button" className="ghost" onClick={handleCancel}>
+            Cancel
+          </button>
+        </div>
+      </li>
+    )
+  }
+
+  return (
+    <li className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+      <label className="todo-main">
+        <input
+          type="checkbox"
+          checked={todo.completed}
+          onChange={() => onToggle(todo.id)}
+          aria-label={todo.text}
+        />
+        <span>{todo.text}</span>
+      </label>
+      <div className="actions">
+        <button
+          type="button"
+          className="ghost"
+          aria-label={`Edit ${todo.text}`}
+          onClick={startEdit}
+        >
+          Edit
+        </button>
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={`Delete ${todo.text}`}
+          onClick={() => onDelete(todo.id)}
+        >
+          Delete
+        </button>
+      </div>
+    </li>
+  )
+}
+
 export default function App() {
   const [filter, setFilter] = useState('all')
   const [todos, setTodos] = useState([])
@@ -40,6 +113,15 @@ export default function App() {
 
   const handleDelete = (id) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
+  }
+
+  const handleUpdate = (id, text) => {
+    const trimmed = text.trim()
+    if (!trimmed) return
+
+    setTodos((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, text: trimmed } : todo))
+    )
   }
 
   return (
@@ -80,28 +162,13 @@ export default function App() {
         ) : (
           <ul className="todo-list">
             {visibleTodos.map((todo) => (
-              <li
+              <TodoItem
                 key={todo.id}
-                className={`todo-item ${todo.completed ? 'completed' : ''}`}
-              >
-                <label className="todo-main">
-                  <input
-                    type="checkbox"
-                    checked={todo.completed}
-                    onChange={() => handleToggle(todo.id)}
-                    aria-label={todo.text}
-                  />
-                  <span>{todo.text}</span>
-                </label>
-                <button
-                  type="button"
-                  className="icon-button"
-                  aria-label={`Delete ${todo.text}`}
-                  onClick={() => handleDelete(todo.id)}
-                >
-                  Delete
-                </button>
-              </li>
+                todo={todo}
+                onToggle={handleToggle}
+                onDelete={handleDelete}
+                onUpdate={handleUpdate}
+              />
             ))}
           </ul>
         )}
