@@ -1,12 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const filters = ['all', 'active', 'completed']
+const STORAGE_KEY = 'react-todo.items'
 
 const createId = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
     : String(Date.now())
+
+const readTodos = () => {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
 
 function TodoItem({ todo, onToggle, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -83,8 +95,12 @@ function TodoItem({ todo, onToggle, onDelete, onUpdate }) {
 
 export default function App() {
   const [filter, setFilter] = useState('all')
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(() => readTodos())
   const [inputValue, setInputValue] = useState('')
+
+  useEffect(() => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  }, [todos])
 
   const visibleTodos = useMemo(() => {
     if (filter === 'active') return todos.filter((todo) => !todo.completed)

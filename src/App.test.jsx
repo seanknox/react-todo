@@ -87,3 +87,29 @@ test('edits a todo item', async () => {
 
   expect(screen.getByText('Updated')).toBeInTheDocument()
 })
+
+beforeEach(() => {
+  window.localStorage.clear()
+})
+
+test('loads todos from localStorage', () => {
+  window.localStorage.setItem(
+    'react-todo.items',
+    JSON.stringify([{ id: '1', text: 'Stored', completed: false }])
+  )
+
+  render(<App />)
+
+  expect(screen.getByText('Stored')).toBeInTheDocument()
+})
+
+test('persists todos to localStorage', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Persist me')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+
+  const stored = JSON.parse(window.localStorage.getItem('react-todo.items'))
+  expect(stored[0].text).toBe('Persist me')
+})
