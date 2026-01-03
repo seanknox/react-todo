@@ -98,6 +98,16 @@
   color: #8b9098;
 }
 
+.icon-button {
+  border: none;
+  background: #ffe3e3;
+  color: #b61f1f;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 .empty {
   margin: 24px 0 0;
   color: #6c727a;

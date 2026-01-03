@@ -38,6 +38,10 @@ export default function App() {
     )
   }
 
+  const handleDelete = (id) => {
+    setTodos((prev) => prev.filter((todo) => todo.id !== id))
+  }
+
   return (
     <div className="app">
       <main className="card">
@@ -89,6 +93,14 @@ export default function App() {
                   />
                   <span>{todo.text}</span>
                 </label>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label={`Delete ${todo.text}`}
+                  onClick={() => handleDelete(todo.id)}
+                >
+                  Delete
+                </button>
               </li>
             ))}
           </ul>

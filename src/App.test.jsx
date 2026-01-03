@@ -38,3 +38,14 @@ test('toggles completion state', async () => {
   const item = screen.getByText('Task A').closest('li')
   expect(item).toHaveClass('completed')
 })
+
+test('deletes a todo item', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Task B')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+
+  await user.click(screen.getByRole('button', { name: /delete task b/i }))
+  expect(screen.queryByText('Task B')).not.toBeInTheDocument()
+})
