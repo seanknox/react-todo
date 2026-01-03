@@ -24,3 +24,17 @@ test('adds a todo item', async () => {
   expect(screen.getByText('Buy milk')).toBeInTheDocument()
   expect(input).toHaveValue('')
 })
+
+test('toggles completion state', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Task A')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+
+  const checkbox = screen.getByRole('checkbox', { name: /task a/i })
+  await user.click(checkbox)
+
+  const item = screen.getByText('Task A').closest('li')
+  expect(item).toHaveClass('completed')
+})

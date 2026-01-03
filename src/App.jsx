@@ -30,6 +30,14 @@ export default function App() {
     setInputValue('')
   }
 
+  const handleToggle = (id) => {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    )
+  }
+
   return (
     <div className="app">
       <main className="card">
@@ -68,8 +76,19 @@ export default function App() {
         ) : (
           <ul className="todo-list">
             {visibleTodos.map((todo) => (
-              <li key={todo.id} className="todo-item">
-                <span>{todo.text}</span>
+              <li
+                key={todo.id}
+                className={`todo-item ${todo.completed ? 'completed' : ''}`}
+              >
+                <label className="todo-main">
+                  <input
+                    type="checkbox"
+                    checked={todo.completed}
+                    onChange={() => handleToggle(todo.id)}
+                    aria-label={todo.text}
+                  />
+                  <span>{todo.text}</span>
+                </label>
               </li>
             ))}
           </ul>

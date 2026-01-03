@@ -69,6 +69,35 @@
   border-color: #1f3aa7;
 }
 
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #e1e4ea;
+  background: #fafbfc;
+}
+
+.todo-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #8b9098;
+}
+
 .empty {
   margin: 24px 0 0;
   color: #6c727a;
