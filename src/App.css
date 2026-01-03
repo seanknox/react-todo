@@ -142,3 +142,27 @@
   margin: 24px 0 0;
   color: #6c727a;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .actions {
+    justify-content: space-between;
+  }
+}
