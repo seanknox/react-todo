@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -48,4 +48,26 @@ test('deletes a todo item', async () => {
 
   await user.click(screen.getByRole('button', { name: /delete task b/i }))
   expect(screen.queryByText('Task B')).not.toBeInTheDocument()
+})
+
+test('filters active and completed todos', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Active task')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+  await user.type(screen.getByRole('textbox', { name: /new task/i }), 'Done task')
+  await user.click(screen.getByRole('button', { name: /add/i }))
+
+  await user.click(screen.getByRole('checkbox', { name: /done task/i }))
+
+  const filters = screen.getByRole('region', { name: /filters/i })
+
+  await user.click(within(filters).getByRole('button', { name: /active/i }))
+  expect(screen.getByText('Active task')).toBeInTheDocument()
+  expect(screen.queryByText('Done task')).not.toBeInTheDocument()
+
+  await user.click(within(filters).getByRole('button', { name: /completed/i }))
+  expect(screen.getByText('Done task')).toBeInTheDocument()
+  expect(screen.queryByText('Active task')).not.toBeInTheDocument()
 })
